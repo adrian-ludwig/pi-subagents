@@ -931,6 +931,7 @@ function parseAcceptanceReportSources(
 }
 
 export function stripAcceptanceReport(output: string): string {
+	if (/```acceptance[-_]report\b|ACCEPTANCE_REPORT\s*:/i.test(output) && parseAcceptanceReport(output).malformed) return output;
 	const trimmed = output.trimEnd();
 	for (const fence of closedAcceptanceReportFences(trimmed)) {
 		if (fence.end !== trimmed.length) continue;
